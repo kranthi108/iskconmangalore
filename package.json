@@ -13,6 +13,10 @@
     "install:all": "npm install --prefix client && npm install --prefix server"
   },
   "dependencies": {
+    "dotenv": "^17.4.2",
     "jspdf": "^4.2.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.13"
   }
 }

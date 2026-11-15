@@ -3,6 +3,14 @@ main = "src/index.ts"
 compatibility_date = "2025-05-15"
 compatibility_flags = ["nodejs_compat"]
 
+[[r2_buckets]]
+binding = "CERTIFICATES_BUCKET"
+bucket_name = "iskcon-certificates"
+
+[[r2_buckets]]
+binding = "RECEIPTS_BUCKET"
+bucket_name = "iskcon-receipts"
+
 [vars]
 # Non-secret env vars can go here
 
@@ -11,3 +19,8 @@ compatibility_flags = ["nodejs_compat"]
 # RAZORPAY_KEY_ID
 # RAZORPAY_KEY_SECRET
 # RAZORPAY_WEBHOOK_SECRET
+# ASENSY_API_KEY
+# ASENSY_CAMPAIGN_ID
+# ASENSY_CAMPAIGN_NAME
+# R2_PUBLIC_URL
+# CERTIFICATE_UPLOAD_API_KEY

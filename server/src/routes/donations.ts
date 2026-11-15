@@ -8,23 +8,12 @@ import { createRazorpayOrder, verifyRazorpaySignature } from '../services/razorp
 import { generateReceiptNumber } from '../lib/receipt'
 import { generateReceiptPDF, amountInWords } from '../services/generateReceipt'
 import { sendWhatsAppReceipt } from '../services/aisensy'
+import type { Env } from '../types/env'
 
 function toIST(date: Date = new Date()): Date {
   const istOffset = 5.5 * 60 * 60 * 1000 // IST is UTC+5:30
   const utcTime = date.getTime() + date.getTimezoneOffset() * 60 * 1000
   return new Date(utcTime + istOffset)
-}
-
-type Env = {
-  Bindings: {
-    DATABASE_URL: string
-    RAZORPAY_KEY_ID: string
-    RAZORPAY_KEY_SECRET: string
-    ASENSY_API_KEY: string
-    ASENSY_CAMPAIGN_NAME: string
-    RECEIPTS_BUCKET: R2Bucket
-    R2_PUBLIC_URL: string
-  }
 }
 
 const app = new Hono<Env>()

@@ -8,17 +8,13 @@ import donations from './routes/donations'
 import webhook from './routes/webhook'
 import harinam from './routes/harinam'
 import marathonJapa from './routes/marathonJapa'
-
-type Env = {
-  Bindings: {
-    DATABASE_URL: string
-    RAZORPAY_KEY_ID: string
-    RAZORPAY_KEY_SECRET: string
-    RAZORPAY_WEBHOOK_SECRET: string
-  }
-}
+import certificates from './routes/certificates'
+import type { Env } from './types/env'
 
 const app = new Hono<Env>()
+
+// Certificate upload route registered before CORS for batch script access
+app.route('/api/certificates', certificates)
 
 // Webhook route registered before CORS so Razorpay can POST without preflight
 app.route('/api/webhook', webhook)
@@ -33,7 +29,7 @@ app.use(
       'https://iskconmangalore.pages.dev',
     ],
     allowMethods: ['GET', 'POST', 'OPTIONS'],
-    allowHeaders: ['Content-Type'],
+    allowHeaders: ['Content-Type', 'X-API-Key'],
   }),
 )
 
