@@ -23,13 +23,10 @@ const SEVA_NAME = 'Vaikunta Ekadashi'
 
 // Seva list and preset amounts follow the ISKCON Bangalore Vaikuntha Ekadashi page
 const SEVAS = [
+    { id: 'annadana', name: 'Annadana Seva', presets: [10000, 5000, 2500, 1000] },
   { id: 'tulasi-archana', name: 'Tulasi Archana Seva', presets: [1500, 1000, 750, 500] },
-  { id: 'vaikuntha-dwara', name: 'Vaikuntha Dwara Puja', presets: [5000, 2500, 1000, 750] },
   { id: 'laddu-prasada', name: 'Laddu Prasada Seva', presets: [10000, 5000, 2500, 1000] },
-  { id: 'srivari-abhisheka', name: 'Srivari Abhisheka', presets: [25000, 20000, 10000, 5000] },
-  { id: 'annadana', name: 'Annadana Seva', presets: [10000, 5000, 2500, 1000] },
-  { id: 'vastra-alankara', name: 'Vastra Alankara Seva', presets: [15000, 10000, 5000, 2500] },
-  { id: 'srivari-hundi', name: 'Srivari Hundi Seva', presets: [15000, 10000, 5000, 2500] },
+  { id: 'vaikuntha-dwara', name: 'Vaikuntha Dwara Puja', presets: [5000, 2500, 1000, 750] },
 ] as const
 
 const formatRupees = (amount: number) => formatCurrency(amount, { maximumFractionDigits: 0 })
@@ -216,7 +213,7 @@ export default function VaikunthaEkadashiSevaPage() {
 
       <section className="relative w-full h-[50vh] bg-white overflow-hidden">
         <iframe
-          src="https://www.youtube.com/embed/5lyEHJ-OsQw?autoplay=1&mute=1&loop=1&playlist=5lyEHJ-OsQw&controls=0&rel=0"
+          src="https://www.youtube.com/embed/DvMdKmqFV-8?autoplay=1&mute=1&loop=1&playlist=DvMdKmqFV-8&controls=0&rel=0"
           title="Sri Vaikuntha Ekadashi · 20 December 2026"
           className="absolute inset-0 w-full h-full"
           allow="autoplay; encrypted-media; picture-in-picture"
