@@ -22,12 +22,12 @@ import { trackLandingPageView, trackInitiateCheckout, trackPurchase, trackPaymen
 // since the server uses the campaign title as the seva name on the donation and receipt)
 const CAMPAIGN_ID = 12
 const SEVA_NAME = 'Annadana Seva'
-const PRICE_PER_PLATE = 55
+const PRICE_PER_PLATE = 50
 
 // Sevas offered in the "Select Seva" dropdown; thali packs are priced per plate
 const SEVA_OPTIONS = [
   { id: 'annadana', label: 'Annadana Seva', amount: null },
-  ...[10, 20, 51, 101, 200].map((plates) => ({
+  ...[11, 21, 51, 101, 201].map((plates) => ({
     id: `thali-${plates}`,
     label: `${plates} Thali`,
     amount: plates * PRICE_PER_PLATE,

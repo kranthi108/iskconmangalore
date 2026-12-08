@@ -215,8 +215,14 @@ export default function VaikunthaEkadashiSevaPage() {
         />
       </Helmet>
 
-      <section className="relative w-full bg-white">
-        <img src={banner} alt="Sri Vaikuntha Ekadashi · 20 December 2026" className="h-auto w-full" />
+      <section className="relative w-full h-[50vh] bg-white overflow-hidden">
+        <iframe
+          src="https://www.youtube.com/embed/5lyEHJ-OsQw?autoplay=1&mute=1&loop=1&playlist=5lyEHJ-OsQw&controls=0&rel=0"
+          title="Sri Vaikuntha Ekadashi · 20 December 2026"
+          className="absolute inset-0 w-full h-full"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowFullScreen
+        />
       </section>
 
       <section className="bg-cream py-12 lg:py-16">
