@@ -1,3 +1,4 @@
+// ISKCON Mangalore API entrypoint (Hono on Cloudflare Workers)
 import { Hono } from 'hono'
 import { cors } from 'hono/cors'
 import campaigns from './routes/campaigns'
