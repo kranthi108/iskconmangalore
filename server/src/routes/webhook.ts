@@ -1,10 +1,11 @@
 import { Hono } from 'hono'
 import { eq } from 'drizzle-orm'
-import { donations } from '../db/schema'
+import { donations, donationCampaigns } from '../db/schema'
 import { createDb } from '../db/client'
 import { verifyWebhookSignature } from '../services/razorpay'
 import { generateReceiptPDF, amountInWords } from '../services/generateReceipt'
 import { sendWhatsAppReceipt } from '../services/aisensy'
+import { sendSevaToDhananjaya } from '../services/dhananjaya'
 
 type Env = {
   Bindings: {
@@ -12,6 +13,11 @@ type Env = {
     RAZORPAY_WEBHOOK_SECRET: string
     ASENSY_API_KEY: string
     ASENSY_CAMPAIGN_ID: string
+    ASENSY_CAMPAIGN_NAME: string
+    DHANANJAYA_API_URL: string
+    DHANANJAYA_ACCESS_KEY: string
+    RECEIPTS_BUCKET: R2Bucket
+    R2_PUBLIC_URL: string
   }
 }
 
@@ -83,21 +89,42 @@ app.post('/webhook/razorpay', async (c) => {
             const pdfBuffer = await generateReceiptPDF(receiptData)
             const fileName = `ISKCON-Receipt-${updated.receiptNumber}.pdf`
 
+            const objectKey = `receipts/${crypto.randomUUID()}.pdf`
+            await c.env.RECEIPTS_BUCKET.put(objectKey, pdfBuffer, {
+              httpMetadata: { contentType: 'application/pdf' },
+            })
+            const pdfUrl = `${c.env.R2_PUBLIC_URL}/${objectKey}`
+
             await sendWhatsAppReceipt(
               {
                 phoneNumber: updated.donorPhone,
-                campaignId: c.env.ASENSY_CAMPAIGN_ID,
-                pdfBuffer,
+                campaignName: c.env.ASENSY_CAMPAIGN_NAME,
+                pdfUrl,
                 fileName,
                 recipientName: updated.donorName,
-                receiptNumber: updated.receiptNumber || '',
-                amount: updated.amount,
               },
               c.env.ASENSY_API_KEY,
             )
           } catch (error) {
             console.error('Failed to send WhatsApp receipt:', error)
             // Continue with webhook response even if WhatsApp fails
+          }
+
+          // Push successful donation to Dhananjaya seva accounting
+          try {
+            const campaigns = await db
+              .select({ slug: donationCampaigns.slug })
+              .from(donationCampaigns)
+              .where(eq(donationCampaigns.id, updated.campaignId))
+            await sendSevaToDhananjaya(
+              updated,
+              campaigns[0]?.slug,
+              c.env.DHANANJAYA_API_URL,
+              c.env.DHANANJAYA_ACCESS_KEY,
+            )
+          } catch (error) {
+            console.error('Failed to sync donation to Dhananjaya:', error)
+            // Continue with webhook response even if Dhananjaya sync fails
           }
         }
         break

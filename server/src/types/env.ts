@@ -11,5 +11,7 @@ export type Env = {
     CERTIFICATES_BUCKET: R2Bucket
     R2_PUBLIC_URL: string
     CERTIFICATE_UPLOAD_API_KEY: string
+    DHANANJAYA_API_URL: string
+    DHANANJAYA_ACCESS_KEY: string
   }
 }
