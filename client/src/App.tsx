@@ -37,6 +37,7 @@ const RefundPolicyPage = lazy(() => import('@/pages/RefundPolicyPage'))
 const JanmastamiAnnadanaSevaPage = lazy(() => import('@/pages/JanmastamiAnnadanaSevaPage'))
 const VaikunthaEkadashiSevaPage = lazy(() => import('@/pages/VaikunthaEkadashiSevaPage'))
 const AnnadanaSevaPage = lazy(() => import('@/pages/AnnadanaSevaPage'))
+const GovardhanHillsPage = lazy(() => import('@/pages/GovardhanHillsPage'))
 
 function RouteFallback() {
   return (
@@ -90,6 +91,7 @@ export default function App() {
               <Route path="/janmastami-annadana-seva" element={<JanmastamiAnnadanaSevaPage />} />
               <Route path="/vaikunta-ekadasi" element={<VaikunthaEkadashiSevaPage />} />
               <Route path="/annadana-seva" element={<AnnadanaSevaPage />} />
+              <Route path="/govardhan-hills" element={<GovardhanHillsPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>
