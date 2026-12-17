@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Crown, Minus, Plus } from 'lucide-react'
+import { Minus, Plus } from 'lucide-react'
 import { Helmet } from 'react-helmet-async'
 import DonateModal from '@/components/donations/DonateModal'
 import type { DonateModalFormValues } from '@/components/donations/DonateModal'
@@ -93,11 +93,6 @@ export default function GovardhanHillsPage() {
     setError(null)
   }
 
-  const selectMembership = (amount: number) => {
-    setSelection({ kind: 'membership', amount })
-    setCustomAmount('')
-    setError(null)
-  }
 
   const handleCustomChange = (value: string) => {
     setCustomAmount(value.replace(/\D/g, ''))
