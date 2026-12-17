@@ -23,7 +23,7 @@ const SEVA_NAME = 'Vaikunta Ekadashi'
 
 // Seva list and preset amounts follow the ISKCON Bangalore Vaikuntha Ekadashi page
 const SEVAS = [
-    { id: 'annadana', name: 'Annadana Seva', presets: [10000, 5000, 2500, 1000] },
+  { id: 'annadana', name: 'Annadana Seva', presets: [10000, 5000, 2500, 1000] },
   { id: 'tulasi-archana', name: 'Tulasi Archana Seva', presets: [1500, 1000, 750, 500] },
   { id: 'laddu-prasada', name: 'Laddu Prasada Seva', presets: [10000, 5000, 2500, 1000] },
   { id: 'vaikuntha-dwara', name: 'Vaikuntha Dwara Puja', presets: [5000, 2500, 1000, 750] },
