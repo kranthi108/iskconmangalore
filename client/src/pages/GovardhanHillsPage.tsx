@@ -17,12 +17,11 @@ import { trackLandingPageView, trackInitiateCheckout, trackPurchase, trackPaymen
 
 const CAMPAIGN_ID = 13
 const SEVA_NAME = 'Govardhan Hills Temple Construction'
-const MIN_AMOUNT = 2100
+const MIN_AMOUNT = 1001
 
 // Seva tiers and membership options follow projects.iskconmangalore.org
 const SEVAS = [
-  { id: 'brick', amount: 2100, label: 'Brick Seva', popular: false },
-  { id: 'sqfeet', amount: 5000, label: 'Sq. Feet Seva', popular: true },
+  { id: 'brick', amount: 1001, label: 'Brick Seva', popular: false },
 ] as const
 
 const MEMBERSHIPS = [
@@ -322,33 +321,6 @@ export default function GovardhanHillsPage() {
             })}
           </div>
 
-          <div className="mt-5 rounded-2xl border-2 border-amber-200 bg-gradient-to-b from-amber-50 to-white p-4">
-            <div className="flex items-center justify-center gap-2 border-b border-amber-200 pb-3 text-sm font-bold uppercase tracking-wider text-amber-800">
-              <Crown className="h-4 w-4 text-amber-500" />
-              Membership Seva Options
-            </div>
-            <div className="mt-3 space-y-2">
-              {MEMBERSHIPS.map((m) => {
-                const active = selection.kind === 'membership' && selection.amount === m.amount
-                return (
-                  <button
-                    key={m.amount}
-                    type="button"
-                    onClick={() => selectMembership(m.amount)}
-                    className={cn(
-                      'flex w-full items-center justify-between gap-3 rounded-lg border-2 px-4 py-2.5 text-left font-semibold transition',
-                      active
-                        ? 'border-amber-500 bg-amber-100 text-amber-900'
-                        : 'border-amber-100 bg-white text-slate-800 hover:border-amber-300',
-                    )}
-                  >
-                    <span>{m.label}</span>
-                    <span className="text-amber-700">{formatRupees(m.amount)}</span>
-                  </button>
-                )
-              })}
-            </div>
-          </div>
 
           <input
             type="text"
